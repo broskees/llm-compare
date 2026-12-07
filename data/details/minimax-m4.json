@@ -1,0 +1,837 @@
+{
+  "model_id": "minimax-m4",
+  "name": "MiniMax M4",
+  "model_type": "llm",
+  "organization": {
+    "id": "minimax",
+    "name": "MiniMax",
+    "website": "https://www.minimaxi.com/"
+  },
+  "description": "MiniMax M4 is MiniMax's natively multimodal Mixture-of-Experts flagship, released 2026-12-03. Official materials describe 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window. It introduces MiniMax Sparse Attention 2 (MSA2) on all 68 attention layers, together with MFlashKV, which offloads runtime KV caches to SSDs. MiniMax says M4 was post-trained with a scale-out-then-scale-in reinforcement learning strategy: 28 domain-specialized experts trained in parallel, then consolidated by multi-teacher on-policy distillation (MOPD). Input supports text, image, and video; output is text. Thinking is always on and cannot be disabled; effort levels are low, medium, high, xhigh, and max, and the official API default is max. Temperature is fixed at 1 and top_p is fixed at 0.95. The API id is MiniMax-M4. Maximum output is 262,144 tokens (256K), with 131,072 (128K) recommended. Official first-party API pricing is $0.80 input, $3.10 output, and $0.05 cached input per 1M tokens. MiniMax describes M4 as open-weight, with weights to follow after internal and third-party safety evaluations. The official GitHub repository states that weights will be released soon, and the launch blog hopes to complete this within the next few weeks. No Hugging Face checkpoint or license text had been published at the time of this catalog entry. M4 is available on the MiniMax API, M Plan, and MiniMax Code. Official Table 2 scores at max effort include 44.0 on SWE-Marathon v1.2, 38.8 on Frontier SWE-v2, 40.0 on ProgramBench, 76.4 on Vibe Code Bench v1.1.1, 1725 on Code Arena (WebDev Overall), 80.0 on OSWorld v2.1, 38.2 on Posttrain Bench v1.2, 66.7 on Finance Agent v2, 88.7 on Analog Design Bench, and 94.3 on Razavi-Bench.",
+  "release_date": "2026-12-03",
+  "announcement_date": "2026-12-03",
+  "multimodal": true,
+  "knowledge_cutoff": null,
+  "param_count": 2740000000000,
+  "training_tokens": null,
+  "available_in_zeroeval": true,
+  "zeroeval_pricing_tier": null,
+  "reviews_count": 0,
+  "reviews_avg_rating": 0,
+  "license": {
+    "id": "proprietary",
+    "name": "Proprietary",
+    "allow_commercial": false,
+    "description": "Proprietary license - usage restrictions apply"
+  },
+  "model_family": null,
+  "fine_tuned_from": null,
+  "tags": {
+    "moe": "true",
+    "video": "true",
+    "vision": "true",
+    "thinking": "true",
+    "api_model_id": "MiniMax-M4",
+    "open_weights": "false",
+    "context_length": "1000000",
+    "openrouter_slug": "minimax/minimax-m4",
+    "active_parameters": "66000000000",
+    "reasoning_efforts": "low,medium,high,xhigh,max",
+    "always_on_thinking": "true",
+    "default_reasoning_effort": "max"
+  },
+  "sources": {
+    "api_ref": "https://platform.minimax.io/docs/guides/text-generation",
+    "playground": "https://agent.minimax.io/",
+    "paper": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+    "scorecard_blog": "https://www.minimax.io/blog/m4",
+    "repo": "https://github.com/MiniMax-AI/MiniMax-M4",
+    "weights": null
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": "analog-design-bench",
+      "name": "Analog Design Bench",
+      "description": "Analog Design Bench evaluates circuit and analog design capabilities, as reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "reasoning"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.887,
+      "normalized_score": 0.887,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: MiniMax-M4 is evaluated internally using Claude Code, with three runs per task.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "bankertoolbench",
+      "name": "BankerToolBench",
+      "description": "BankerToolBench is a public benchmark that evaluates models on banking and finance tool-use tasks. Models are scored against dataset rubrics, measuring their ability to correctly invoke tools and complete multi-step financial workflows.",
+      "categories": [
+        "finance",
+        "agents",
+        "tool_calling"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.755,
+      "normalized_score": 0.755,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Official table label: Banker Tool Bench. Appendix B: internally evaluated using OpenCode 1.17.18, with M3.1-Flash as the judge model.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "emb",
+      "name": "EMB",
+      "description": "EMB is a Vals AI finance and business benchmark reported in MiniMax's official M4 evaluation table. It is not the EmbSpatialBench spatial-reasoning test.",
+      "categories": [
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.728,
+      "normalized_score": 0.728,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": "Vals.ai",
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: scores evaluated and provided by Vals.ai.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "finance-agent-v2",
+      "name": "Finance Agent v2",
+      "description": "Finance Agent v2 is an agentic financial-analysis benchmark from Vals that evaluates models on real-world finance workflows, measuring their ability to retrieve and reason over financial documents, perform multi-step calculations, and produce accurate analyses.",
+      "categories": [
+        "reasoning",
+        "finance",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.667,
+      "normalized_score": 0.667,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": "Vals.ai",
+      "index_scope": "all",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: scores evaluated and provided by Vals.ai.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "frontiercode-aa-2.0",
+      "name": "FrontierCode-AA 2.0",
+      "description": "FrontierCode-AA 2.0 is Artificial Analysis's evaluation of FrontierCode 2.0, run with Stirrup. Kept separate from Cognition's FrontierCode 2.0 catalog entries. MiniMax reports the MiniMax-M4 score in its official technical report Table 2.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.33,
+      "normalized_score": 0.33,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: evaluated by Artificial Analysis using Stirrup. Source: https://artificialanalysis.ai/evaluations/frontiercode-2-0.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "frontiercs-2",
+      "name": "FrontierCS 2 (FCI)",
+      "description": "FrontierCS 2 (FCI) is a 2026 computer-science benchmark reported in MiniMax's official M4 evaluation table. Kept separate from the unversioned FrontierCS catalog entry.",
+      "categories": [
+        "reasoning",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.466,
+      "normalized_score": 0.466,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: evaluated using the official protocol at https://frontier-cs.org/#leaderboard.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "frontier-finance",
+      "name": "Frontier Finance",
+      "description": "Frontier Finance is a finance and business benchmark reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.641,
+      "normalized_score": 0.641,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: internally evaluated using a LangChain reimplementation of Finance Agent v2, with three M3.1-Flash judging runs and majority voting.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "frontierrsi-v1.1",
+      "name": "FrontierRSI v1.1",
+      "description": "FrontierRSI v1.1 evaluates recursive self-improvement and related research capabilities, as reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.158,
+      "normalized_score": 0.158,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: based on official evaluation results from https://frontier-rsi.org/#leaderboard.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "frontierswe-v2",
+      "name": "FrontierSWE V2",
+      "description": "FrontierSWE V2 evaluates agents on open-ended technical projects and reports mean@5. Kept separate from FrontierSWE V1 dominance-score results, which are not comparable.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.388,
+      "normalized_score": 0.388,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: MiniMax-M4 is evaluated internally.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "gdpx-v1.0",
+      "name": "GDPx v1.0",
+      "description": "GDPx v1.0 is a general agent benchmark reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.053,
+      "normalized_score": 0.053,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": "SemiAnalysis",
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: scores evaluated and provided by SemiAnalysis. Source: https://gdpx.semianalysis.com/.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "nl2repo-pro",
+      "name": "NL2Repo-Pro Bench",
+      "description": "NL2Repo-Pro Bench is the Pro variant of NL2Repo, used in MiniMax's official M4 evaluation table. Kept separate from the unversioned NL2Repo catalog entries.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.443,
+      "normalized_score": 0.443,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: scores from https://tokenwave.ai/.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "osworld-2.1",
+      "name": "OSWorld v2.1",
+      "description": "OSWorld v2.1 is a computer-use benchmark reported in MiniMax's official M4 evaluation table. The table does not state whether the score uses the strict or partial-credit protocol, so this entry is kept separate from the existing strict and partial OSWorld 2.1 catalog definitions.",
+      "categories": [
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.8,
+      "normalized_score": 0.8,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: MiniMax-M4 is evaluated internally on the Full Set using Claude Code and MiniMax's Computer-Use MCP. Appendix B says Fable 5.2 uses Anthropic's Offline Set, which is not directly comparable with Full Set scores.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "pmpp-hard",
+      "name": "PMPP-Hard",
+      "description": "PMPP-Hard is a research and systems engineering benchmark reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "reasoning",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.855,
+      "normalized_score": 0.855,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: internally evaluated using Claude Code v2.1.126, with one run per task.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "posttrainbench-v1.2",
+      "name": "PostTrainBench v1.2",
+      "description": "PostTrainBench v1.2 evaluates a model's ability to autonomously post-train base models. Kept separate from existing PostTrainBench catalog entries, which include v1.1 scores.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.382,
+      "normalized_score": 0.382,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: MiniMax-M4 is evaluated internally under the official v1.2 configuration.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "program-bench",
+      "name": "Program Bench",
+      "description": "Program Bench evaluates code-generation agents by asking them to recreate a program's behavior from only a compiled binary and documentation. It spans 200 tasks from small CLI tools to large systems such as FFmpeg and SQLite, with submissions judged against more than 248,000 fuzz-generated behavioral tests.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.4,
+      "normalized_score": 0.4,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: MiniMax-M4 is evaluated internally using OpenCode v2.2.7.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "razavi-bench",
+      "name": "Razavi-Bench",
+      "description": "Razavi-Bench evaluates circuit engineering capabilities, as reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "reasoning"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.943,
+      "normalized_score": 0.943,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: MiniMax-M4 is evaluated internally under the official protocol.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "rsi-infra-bench",
+      "name": "RSI-Infra Bench",
+      "description": "RSI-Infra Bench evaluates research and infrastructure capabilities related to recursive self-improvement, as reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.225,
+      "normalized_score": 0.225,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: based on official evaluation results from https://ai4ai-for-anything.github.io.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "swe-marathon-v1.2",
+      "name": "SWE-Marathon v1.2",
+      "description": "SWE-Marathon v1.2 evaluates whether agents can autonomously complete ultra-long-horizon software engineering tasks. Kept separate from earlier SWE-Marathon catalog entries.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.44,
+      "normalized_score": 0.44,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: scores from https://www.abundant.ai/.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "swe-sweep",
+      "name": "SWE-SWEEP",
+      "description": "SWE-SWEEP evaluates whether agents can autonomously find and fix bugs, as reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.039,
+      "normalized_score": 0.039,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: MiniMax-M4 is evaluated internally using mini-swe-agent 2.4.5, with four runs per task, scored by bugs resolved.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "tax-agent-bench",
+      "name": "Tax Agent Bench",
+      "description": "Tax Agent Bench is a Vals AI tax-agent evaluation reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.445,
+      "normalized_score": 0.445,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": "Vals.ai",
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: scores evaluated and provided by Vals.ai.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "terminal-bench-4.1",
+      "name": "Terminal-Bench 4.1",
+      "description": "Terminal-Bench 4.1 is a 2026 revision of Terminal-Bench that evaluates AI agents on hard, real-world terminal and command-line tasks. Kept separate from Terminal-Bench 4.0.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.566,
+      "normalized_score": 0.566,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: competitor scores come from Artificial Analysis. Neon uses the AA / Antigravity CLI result cited by Google; other competitors use AA / mini-swe-agent results. Source: https://artificialanalysis.ai/evaluations/terminalbench-4-1. The MiniMax-M4 score is MiniMax's published Table 2 number.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "terminal-bench-science",
+      "name": "Terminal Bench Science",
+      "description": "Terminal Bench Science evaluates agents on scientific research workflows in a terminal environment, as reported in MiniMax's official M4 evaluation table. Kept separate from the Terminal-Bench-Science 0.1 catalog entry because the official M4 table does not state a 0.1 version.",
+      "categories": [
+        "science",
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.429,
+      "normalized_score": 0.429,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: competitor scores come from vendors or the official leaderboard, with AA used for DeepSeek 1017. Evaluation configurations vary by model. Leaderboard: https://www.terminal-bench-science.ai/.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "vals-finance-index",
+      "name": "Vals Finance Index",
+      "description": "Vals Finance Index is a finance evaluation from Vals AI, as reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.637,
+      "normalized_score": 0.637,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": "Vals.ai",
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: scores evaluated and provided by Vals.ai. Source: https://www.vals.ai/benchmarks/finance_index.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "vals-index-v2.2",
+      "name": "Vals Index v2.2",
+      "description": "Vals Index v2.2 measures economic impact across professional work sectors. Kept separate from the unversioned Vals Index catalog entry.",
+      "categories": [
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.617,
+      "normalized_score": 0.617,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": "Vals.ai",
+      "index_scope": "none",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Appendix B: scores evaluated and provided by Vals.ai. Source: https://www.vals.ai/benchmarks/vals_index.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "vibe-code-bench",
+      "name": "Vibe Code Bench",
+      "description": "Vibe Code Bench is a Vals AI agentic coding benchmark evaluating models on end-to-end coding workflows.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.764,
+      "normalized_score": 0.764,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": "Vals.ai",
+      "index_scope": "all",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Official table label: Vibe Code Bench v1.1.1. Appendix B: evaluated by Vals.ai on a private test set (https://www.vals.ai/).",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "webdev-arena",
+      "name": "WebDev Arena",
+      "description": "WebDev Arena is a leaderboard for evaluating AI models on web development tasks, including zero-shot generation, complex prompts, and interactive web UI creation. Models are ranked using Elo ratings based on their performance in coding and web development challenges.",
+      "categories": [
+        "reasoning",
+        "frontend_development",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 2000,
+      "score": 1725,
+      "normalized_score": 0.8625,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Official table label: Code Arena (WebDev Overall). Elo score 1725.0. Appendix B: MiniMax-M4 uses AutoEval; competitor scores are based on human votes.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "yc-bench",
+      "name": "YC-Bench",
+      "description": "YC-Bench evaluates agents on long-horizon, open-ended business and investment decision-making. The reported metric is the final assets (fund value, in US dollars) accumulated by the agent over the course of the simulation.",
+      "categories": [
+        "finance",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 10000000,
+      "score": 2900000,
+      "normalized_score": 0.29,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Official MiniMax-M4 technical report Table 2, at Max reasoning effort, temperature 1.0, top-p 0.95. Official table reports 2.9M USD net worth. Appendix B: internally evaluated using the official harness, reporting the mean across seeds 1, 2, and 3, with the latest 20 conversation turns retained.",
+      "verification_date": null,
+      "verification_notes": null
+    }
+  ],
+  "providers": [
+    {
+      "provider_id": "minimax",
+      "name": "MiniMax",
+      "website": "https://platform.minimax.io",
+      "deprecated": false,
+      "deprecated_at": null,
+      "pricing": {
+        "input_per_million": 0.8,
+        "cached_input_per_million": 0.05,
+        "cache_write_per_million": null,
+        "output_per_million": 3.1,
+        "per_image": null,
+        "per_second_video_720p": null,
+        "per_second_video_1080p": null,
+        "per_second_video_high": null,
+        "per_minute_audio": null,
+        "per_million_chars": null
+      },
+      "pricing_options": [],
+      "quantization": null,
+      "limits": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 262144
+      },
+      "performance": {
+        "throughput": null,
+        "latency": null
+      },
+      "features": {
+        "web_search": null,
+        "function_calling": null,
+        "structured_output": null,
+        "code_execution": null,
+        "batch_inference": null,
+        "finetuning": null
+      },
+      "modalities": {
+        "input": {
+          "text": true,
+          "image": true,
+          "audio": false,
+          "video": true
+        },
+        "output": {
+          "text": true,
+          "image": false,
+          "audio": false,
+          "video": false
+        }
+      }
+    }
+  ],
+  "benchmark_rankings": [
+    {
+      "benchmark_id": "finance-agent-v2",
+      "benchmark_name": "Finance Agent v2",
+      "models": [
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "score": 0.667,
+          "rank": 1,
+          "is_current_model": true
+        },
+        {
+          "model_id": "ling-3.0-flash-fin",
+          "model_name": "Ling 3.0 Flash Fin",
+          "score": 0.5981,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-3.5-flash",
+          "model_name": "Gemini 3.5 Flash",
+          "score": 0.5786,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-spark-1.1",
+          "model_name": "Muse Spark 1.1",
+          "score": 0.572,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-fable-5",
+          "model_name": "Claude Fable 5",
+          "score": 0.5631,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "mistral-large-4",
+          "model_name": "Mistral Large 4",
+          "score": 0.547,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-4-8",
+          "model_name": "Claude Opus 4.8",
+          "score": 0.5392,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.5",
+          "model_name": "GPT-5.5",
+          "score": 0.5176,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-4-7",
+          "model_name": "Claude Opus 4.7",
+          "score": 0.5151,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-sonnet-4-6",
+          "model_name": "Claude Sonnet 4.6",
+          "score": 0.5103,
+          "rank": 10,
+          "is_current_model": false
+        }
+      ]
+    },
+    {
+      "benchmark_id": "program-bench",
+      "benchmark_name": "Program Bench",
+      "models": [
+        {
+          "model_id": "claude-opus-5-5",
+          "model_name": "Claude Opus 5.5",
+          "score": 0.912,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-fable-5-2",
+          "model_name": "Claude Fable 5.2",
+          "score": 0.856,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-haiku-5-5",
+          "model_name": "Claude Haiku 5.5",
+          "score": 0.82,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-sonnet-5-5",
+          "model_name": "Claude Sonnet 5.5",
+          "score": 0.797,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "kimi-k3",
+          "model_name": "Kimi K3",
+          "score": 0.778,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "glm-5.2",
+          "model_name": "GLM-5.2",
+          "score": 0.637,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-full-1.0",
+          "model_name": "Muse Wonder Full",
+          "score": 0.59,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-full",
+          "model_name": "Muse Wonder Full",
+          "score": 0.59,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "kimi-k2.7-code",
+          "model_name": "Kimi K2.7 Code",
+          "score": 0.536,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "seed-2.1-pro",
+          "model_name": "Seed 2.1 Pro",
+          "score": 0.503,
+          "rank": 10,
+          "is_current_model": false
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "score": 0.4,
+          "rank": 14,
+          "is_current_model": true
+        }
+      ]
+    }
+  ],
+  "comparison_model": null,
+  "openrouter_id": "minimax/minimax-m4"
+}

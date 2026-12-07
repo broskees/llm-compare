@@ -1,0 +1,346 @@
+{
+  "model_id": "medgemma-2-26b-a4b-it",
+  "name": "MedGemma 2 26B-A4B IT",
+  "model_type": "llm",
+  "organization": {
+    "id": "google",
+    "name": "Google",
+    "website": "https://google.com"
+  },
+  "description": "MedGemma 2 26B-A4B IT (also called MedGemma 2 26B MoE) is Google's server-scale instruction-tuned open model for health AI developers, released 2026-12-03. It is built on the Gemma 4 26B Mixture-of-Experts (A4B) architecture with no base architectural modifications, then post-trained on de-identified and licensed medical data. Official materials describe 25.2 billion total parameters and 3.8 billion active parameters per token, with 8 active experts out of 128 plus 1 shared expert. It accepts text and vision (images, volumes, and video) and outputs text. It does not include the native audio encoder used by the E4B variant. Official materials describe a context window of up to 256K tokens, with long context validated at 128K tokens. MedGemma 2 adds native medical tool calling, grounding and citations, and code generation for clinical calculations. Thinking can be enabled with the chat template. It is intended for on-premises hospital servers, private cloud, and local hosting. License is the Health AI Developer Foundations terms of use. Google states that MedGemma is not clinical-grade and requires further adaptation and validation before production use. Official imaging and tool-use scores at default sampling include 89.8 Macro F1 on MIMIC-CXR, 86.3 success rate on MedAgentBench, and 72.8 on MedCalc-Bench Verified. Official text-only tables (MedQA, MMLU Med, and similar) were published for the 4B variant only and are not recorded on this card. Weights are on Hugging Face at google/medgemma-2-26B-A4B-it.",
+  "release_date": "2026-12-03",
+  "announcement_date": "2026-12-03",
+  "multimodal": true,
+  "knowledge_cutoff": null,
+  "param_count": 25200000000,
+  "training_tokens": null,
+  "available_in_zeroeval": false,
+  "zeroeval_pricing_tier": null,
+  "reviews_count": 0,
+  "reviews_avg_rating": 0,
+  "license": {
+    "id": "health_ai_developer_foundations_terms_of_use",
+    "name": "Health AI Developer Foundations terms of use",
+    "allow_commercial": false,
+    "description": "Health AI Developer Foundations terms of use license"
+  },
+  "model_family": null,
+  "fine_tuned_from": null,
+  "tags": {
+    "moe": "true",
+    "video": "true",
+    "tuning": "instruct",
+    "vision": "true",
+    "thinking": "true",
+    "open_weights": "true",
+    "context_length": "256000",
+    "active_parameters": "3800000000"
+  },
+  "sources": {
+    "api_ref": "https://developers.google.com/health-ai-developer-foundations/medgemma/get-started",
+    "playground": null,
+    "paper": null,
+    "scorecard_blog": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+    "repo": "https://github.com/google-health/medgemma",
+    "weights": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": "agentehr-common",
+      "name": "AgentEHR (common)",
+      "description": "AgentEHR (common) is the common-split of the SQL-based AgentEHR electronic health record benchmark. Official MedGemma 2 reporting uses F1.",
+      "categories": [
+        "healthcare",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.307,
+      "normalized_score": 0.307,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Agentic tool-use evaluation; F1 on the AgentEHR common split.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "agentehr-rare",
+      "name": "AgentEHR (rare)",
+      "description": "AgentEHR (rare) is the rare-split of the SQL-based AgentEHR electronic health record benchmark. Official MedGemma 2 reporting uses F1.",
+      "categories": [
+        "healthcare",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.265,
+      "normalized_score": 0.265,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Agentic tool-use evaluation; F1 on the AgentEHR rare split.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "chest-imagenome",
+      "name": "Chest ImaGenome",
+      "description": "Chest ImaGenome anatomy bounding box detection evaluates region-of-interest localization on chest radiographs. Official MedGemma 2 reporting uses intersection over union.",
+      "categories": [
+        "healthcare",
+        "vision"
+      ],
+      "modality": "image",
+      "max_score": 1,
+      "score": 0.542,
+      "normalized_score": 0.542,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Imaging evaluation; region of interest detection (anatomy bounding box); intersection over union.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "chexpert-cxr",
+      "name": "CheXpert CXR",
+      "description": "CheXpert is a large dataset of 224,316 chest radiographs from 65,240 patients for automated chest X-ray interpretation. The dataset includes uncertainty labels for 14 medical observations extracted from radiology reports. It serves as a benchmark for developing and evaluating automated chest radiograph interpretation models.",
+      "categories": [
+        "healthcare",
+        "vision"
+      ],
+      "modality": "image",
+      "max_score": 1,
+      "score": 0.512,
+      "normalized_score": 0.512,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Imaging evaluation; Macro F1 (top 5 conditions).",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "clinseek-bench",
+      "name": "ClinSeek-Bench",
+      "description": "ClinSeek-Bench evaluates clinical information seeking. Official MedGemma 2 reporting uses F1 and states that the evaluation used no web search.",
+      "categories": [
+        "healthcare",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.491,
+      "normalized_score": 0.491,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Agentic tool-use evaluation; F1. Official footnote: evaluated with no web search used.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "dermmcqa",
+      "name": "DermMCQA",
+      "description": "Dermatology multiple choice question assessment benchmark for evaluating medical knowledge and diagnostic reasoning in dermatological conditions and treatments.",
+      "categories": [
+        "healthcare"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.772,
+      "normalized_score": 0.772,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Imaging evaluation; accuracy. Official table label: US-DermMCQA, described as a 4-way MCQ for skin condition classification (Liu et al., 2020, Nature Medicine). Official card labels it as an internal dataset.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "dischargeme-course",
+      "name": "DischargeMe (course summary)",
+      "description": "DischargeMe course-summary evaluation. Official MedGemma 2 reporting uses a 0 to 10 composite: an equal-weighted mean of three LLM-judge scores (factuality, grounding, clarity) and length similarity, on 2,000 test examples. Official notes say this is not directly comparable to the BioNLP 2024 shared-task composite.",
+      "categories": [
+        "healthcare"
+      ],
+      "modality": "text",
+      "max_score": 10,
+      "score": 7.29,
+      "normalized_score": 0.729,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Clinical summarization; DischargeMe course summary composite (0-10) on 2,000 test examples, equal-weighted mean of three LLM-judge scores (factuality, grounding, clarity) and length similarity. Official notes say this is not directly comparable to the BioNLP 2024 shared-task composite.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "dischargeme-discharge",
+      "name": "DischargeMe (discharge summary)",
+      "description": "DischargeMe discharge-summary evaluation. Official MedGemma 2 reporting uses a 0 to 10 composite: an equal-weighted mean of three LLM-judge scores (factuality, grounding, clarity) and length similarity, on 2,000 test examples. Official notes say this is not directly comparable to the BioNLP 2024 shared-task composite.",
+      "categories": [
+        "healthcare"
+      ],
+      "modality": "text",
+      "max_score": 10,
+      "score": 7.58,
+      "normalized_score": 0.758,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Clinical summarization; DischargeMe discharge summary composite (0-10) on 2,000 test examples, equal-weighted mean of three LLM-judge scores (factuality, grounding, clarity) and length similarity. Official notes say this is not directly comparable to the BioNLP 2024 shared-task composite.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "ehrnoteqa",
+      "name": "EHRNoteQA",
+      "description": "EHRNoteQA evaluates question answering over real-world clinical discharge summaries. Official MedGemma 2 reporting uses accuracy.",
+      "categories": [
+        "reasoning",
+        "healthcare"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.95,
+      "normalized_score": 0.95,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Medical record evaluation; EHRNoteQA accuracy.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "medagentbench",
+      "name": "MedAgentBench",
+      "description": "MedAgentBench evaluates multi-step information retrieval, calculation, and ordering tasks in a virtual FHIR electronic health record. Official MedGemma 2 reporting uses success rate.",
+      "categories": [
+        "healthcare",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.863,
+      "normalized_score": 0.863,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Agentic tool-use evaluation; success rate on multi-step FHIR EHR tasks.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "medcalc-bench-verified",
+      "name": "MedCalc-Bench Verified",
+      "description": "MedCalc-Bench Verified is the verified subset of MedCalc-Bench, a clinical calculation benchmark. Official MedGemma 2 reporting uses accuracy on this subset, with the model writing Python that is executed in a sandbox.",
+      "categories": [
+        "healthcare",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.728,
+      "normalized_score": 0.728,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Agentic tool-use evaluation; accuracy on the MedCalc-Bench Verified subset, with generated Python executed in a sandbox.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "mimic-cxr",
+      "name": "MIMIC CXR",
+      "description": "MIMIC-CXR is a large publicly available dataset of chest radiographs with free-text radiology reports. Contains 377,110 images corresponding to 227,835 radiographic studies from 65,379 patients at Beth Israel Deaconess Medical Center. The dataset is de-identified and widely used for medical imaging research, automated report generation, and medical AI development.",
+      "categories": [
+        "multimodal",
+        "healthcare",
+        "vision"
+      ],
+      "modality": "multimodal",
+      "max_score": 1,
+      "score": 0.898,
+      "normalized_score": 0.898,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Imaging evaluation; Macro F1 (top 5 conditions). Based on radiologist-adjudicated labels described in Yang (2024, arXiv 2405.03162) Section A.1.1.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "ms-cxr-t",
+      "name": "MS-CXR-T",
+      "description": "MS-CXR-T is a longitudinal chest X-ray benchmark for disease progression classification, as used in official MedGemma evaluations. Official MedGemma 2 reporting uses macro accuracy.",
+      "categories": [
+        "healthcare",
+        "vision"
+      ],
+      "modality": "image",
+      "max_score": 1,
+      "score": 0.657,
+      "normalized_score": 0.657,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Imaging evaluation; disease progression classification (longitudinal); macro accuracy.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "pathmcqa",
+      "name": "PathMCQA",
+      "description": "PathMMU is a massive multimodal expert-level benchmark for understanding and reasoning in pathology, containing 33,428 multimodal multi-choice questions and 24,067 images validated by seven pathologists. It evaluates Large Multimodal Models (LMMs) performance on pathology tasks, with the top-performing model GPT-4V achieving only 49.8% zero-shot performance compared to 71.8% for human pathologists.",
+      "categories": [
+        "multimodal",
+        "reasoning",
+        "healthcare",
+        "vision"
+      ],
+      "modality": "multimodal",
+      "max_score": 1,
+      "score": 0.68,
+      "normalized_score": 0.68,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Official MedGemma 2 model card. Evaluations used Gemma 4 default sampling parameters (temperature 1.0, top_p 0.95, top_k 64). Imaging evaluation; accuracy. Official card labels PathMCQA as an internal dataset (3-9 way MCQ for identification, grading, and subtype).",
+      "verification_date": null,
+      "verification_notes": null
+    }
+  ],
+  "providers": [],
+  "benchmark_rankings": [],
+  "comparison_model": null
+}

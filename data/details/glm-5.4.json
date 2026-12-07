@@ -1,0 +1,101 @@
+{
+  "model_id": "glm-5.4",
+  "name": "GLM-5.4",
+  "model_type": "llm",
+  "organization": {
+    "id": "zai-org",
+    "name": "Zhipu AI",
+    "website": "https://z.ai"
+  },
+  "description": "GLM-5.4 is Z.ai's latest flagship model and the first built on the Loop Transformer architecture, announced on 2026-11-23 with standard API access on 2026-12-02. It reuses 28 layers of the GLM-5 base model across two iterations, enabling deeper reasoning without increasing parameter count, and Z.ai describes it as reaching intelligence levels comparable to 2T-3T parameter models. It marks the start of Generalized Coding: driven by improvements in both coding and vision, it can write code to generate and edit videos, build complete games, and handle 3D modeling and mechanical design. Input supports video, image, text, and file; output is text. The API provides a 1M-token context window, up to 128K output tokens, function calling, structured output, context caching, and always-on thinking with low, high, and max reasoning-effort levels (the official API default is max). Preserved thinking is enabled by default on all endpoints (thinking.clear_thinking defaults to false). Recommended sampling is temperature 1 and top_p 0.95. Z.ai reports up to 200 tokens/s off-peak and 70-80 tokens/s at peak. On Z.ai's published pairwise win-rate chart, GLM-5.4 won 51.1% of comparisons against GLM-5.3 (25.7% tie, 23.1% loss), 41.8% against Kimi K3.1 Pro (26.9% tie, 31.3% loss), and 36.6% against DeepSeek-V4.1-Flash-1017 (30.2% tie, 33.2% loss). Z.ai has not published a public named-benchmark score table for GLM-5.4 itself; the blog's numeric ablation table is for a 30B loop experiment, not the flagship. Model weights had not been released as of this catalog entry. Z.ai plans to open-source the model weights responsibly after completing necessary safety hardening.",
+  "release_date": "2026-12-02",
+  "announcement_date": "2026-11-23",
+  "multimodal": true,
+  "knowledge_cutoff": null,
+  "param_count": null,
+  "training_tokens": null,
+  "available_in_zeroeval": true,
+  "zeroeval_pricing_tier": null,
+  "reviews_count": 0,
+  "reviews_avg_rating": 0,
+  "license": {
+    "id": "proprietary",
+    "name": "Proprietary",
+    "allow_commercial": false,
+    "description": "Proprietary license - usage restrictions apply"
+  },
+  "model_family": null,
+  "fine_tuned_from": null,
+  "tags": {
+    "thinking": "true",
+    "open_weights": "false",
+    "context_length": "1000000",
+    "reasoning_efforts": "low,high,max",
+    "always_on_thinking": "true",
+    "default_reasoning_effort": "max"
+  },
+  "sources": {
+    "api_ref": "https://docs.z.ai/guides/llm/glm-5.4",
+    "playground": "https://zcode.z.ai",
+    "paper": null,
+    "scorecard_blog": "https://z.ai/blog/glm-5.4",
+    "repo": null,
+    "weights": null
+  },
+  "benchmarks": [],
+  "providers": [
+    {
+      "provider_id": "z",
+      "name": "ZAI",
+      "website": "https://zai.com",
+      "deprecated": false,
+      "deprecated_at": null,
+      "pricing": {
+        "input_per_million": 1.4,
+        "cached_input_per_million": 0.26,
+        "cache_write_per_million": null,
+        "output_per_million": 4.4,
+        "per_image": null,
+        "per_second_video_720p": null,
+        "per_second_video_1080p": null,
+        "per_second_video_high": null,
+        "per_minute_audio": null,
+        "per_million_chars": null
+      },
+      "pricing_options": [],
+      "quantization": null,
+      "limits": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 131072
+      },
+      "performance": {
+        "throughput": null,
+        "latency": null
+      },
+      "features": {
+        "web_search": null,
+        "function_calling": null,
+        "structured_output": null,
+        "code_execution": null,
+        "batch_inference": null,
+        "finetuning": null
+      },
+      "modalities": {
+        "input": {
+          "text": true,
+          "image": true,
+          "audio": false,
+          "video": true
+        },
+        "output": {
+          "text": true,
+          "image": false,
+          "audio": false,
+          "video": false
+        }
+      }
+    }
+  ],
+  "benchmark_rankings": [],
+  "comparison_model": null
+}
