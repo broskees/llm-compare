@@ -1,0 +1,271 @@
+{
+  "model_id": "deepseek-v4.1-flash-1214",
+  "name": "DeepSeek-V4.1-Flash-1214",
+  "model_type": "llm",
+  "organization": {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "website": "https://deepseek.com"
+  },
+  "description": "DeepSeek-V4.1-Flash-1214 is the December 14, 2026 update to DeepSeek-V4.1-Flash, building on DeepSeek-V4.1-Flash-1017, with the same architecture and API model name deepseek-flash. It was jointly trained on NVIDIA and Ascend 950DT GPUs and improves coding-agent and computer-use performance. With total output length similar to the previous version, it uses parallel tool calling to reduce tool-call round trips and shorten end-to-end task time. It supports a 1M-token context and up to 384K output tokens on the DeepSeek API, and the weights are MIT-licensed. Pricing is unchanged from V4.1-Flash-1017: peak rates are $0.30 input, $0.006 cached input, and $1.20 output per million tokens; off-peak rates are half those amounts. Peak hours are 01:00-04:00 and 06:00-10:00 UTC on weekdays, excluding Chinese public holidays. Legacy API names deepseek-v4-flash and deepseek-v4-flash-vision-exp are now served by this model.",
+  "release_date": "2026-12-14",
+  "announcement_date": "2026-12-14",
+  "multimodal": true,
+  "knowledge_cutoff": null,
+  "param_count": 763205315794,
+  "training_tokens": 45000000000000,
+  "available_in_zeroeval": false,
+  "zeroeval_pricing_tier": null,
+  "reviews_count": 0,
+  "reviews_avg_rating": 0,
+  "license": {
+    "id": "mit",
+    "name": "MIT",
+    "allow_commercial": true,
+    "description": "MIT License - allows commercial use"
+  },
+  "model_family": null,
+  "fine_tuned_from": null,
+  "tags": {
+    "moe": "true",
+    "vision": "true",
+    "thinking": "true",
+    "responses_api": "true",
+    "speculative_decoding": "true"
+  },
+  "sources": {
+    "api_ref": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "playground": "https://chat.deepseek.com/",
+    "paper": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf",
+    "scorecard_blog": "https://api-docs.deepseek.com/updates",
+    "repo": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main",
+    "weights": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": "osworld-2.1",
+      "name": "OSWorld v2.1",
+      "description": "OSWorld v2.1 is a computer-use benchmark reported in MiniMax's official M4 evaluation table. The table does not state whether the score uses the strict or partial-credit protocol, so this entry is kept separate from the existing strict and partial OSWorld 2.1 catalog definitions.",
+      "categories": [
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.833,
+      "normalized_score": 0.833,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Computer-use benchmark; DeepSeek does not state whether the score is strict or partial. Self-reported on Hugging Face model card and DeepSeek API changelog 2026-12-14.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "swe-sweep",
+      "name": "SWE-SWEEP",
+      "description": "SWE-SWEEP evaluates whether agents can autonomously find and fix bugs, as reported in MiniMax's official M4 evaluation table.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.131,
+      "normalized_score": 0.131,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Coding-agent benchmark evaluated with the Claude Code harness. Self-reported on Hugging Face model card and DeepSeek API changelog 2026-12-14.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "terminal-bench-4.1",
+      "name": "Terminal-Bench 4.1",
+      "description": "Terminal-Bench 4.1 is a 2026 revision of Terminal-Bench that evaluates AI agents on hard, real-world terminal and command-line tasks. Kept separate from Terminal-Bench 4.0.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.611,
+      "normalized_score": 0.611,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Coding-agent benchmark evaluated with the Claude Code harness. Self-reported on Hugging Face model card and DeepSeek API changelog 2026-12-14.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "terminal-bench-science-0.1",
+      "name": "Terminal-Bench-Science 0.1",
+      "description": "Terminal-Bench-Science 0.1 is a Stanford-led community benchmark of 70 tasks drawn from scientific research workflows across the life, physical, earth, mathematical, and engineering sciences. Tasks are authored and reviewed by scientists and researchers; scores are typically reported as accuracy with relatively large standard error due to strongly bimodal per-task outcomes.",
+      "categories": [
+        "reasoning",
+        "general",
+        "agents",
+        "code",
+        "tool_calling"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.465,
+      "normalized_score": 0.465,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Coding-agent benchmark evaluated with the Claude Code harness. Self-reported on Hugging Face model card and DeepSeek API changelog 2026-12-14.",
+      "verification_date": null,
+      "verification_notes": null
+    }
+  ],
+  "providers": [
+    {
+      "provider_id": "deepseek",
+      "name": "DeepSeek",
+      "website": "https://deepseek.com/",
+      "deprecated": false,
+      "deprecated_at": null,
+      "pricing": {
+        "input_per_million": 0.3,
+        "cached_input_per_million": 0.006,
+        "cache_write_per_million": null,
+        "output_per_million": 1.2,
+        "per_image": null,
+        "per_second_video_720p": null,
+        "per_second_video_1080p": null,
+        "per_second_video_high": null,
+        "per_minute_audio": null,
+        "per_million_chars": null
+      },
+      "pricing_options": [],
+      "quantization": null,
+      "limits": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 393216
+      },
+      "performance": {
+        "throughput": null,
+        "latency": null
+      },
+      "features": {
+        "web_search": null,
+        "function_calling": null,
+        "structured_output": null,
+        "code_execution": null,
+        "batch_inference": null,
+        "finetuning": null
+      },
+      "modalities": {
+        "input": {
+          "text": true,
+          "image": true,
+          "audio": false,
+          "video": false
+        },
+        "output": {
+          "text": true,
+          "image": false,
+          "audio": false,
+          "video": false
+        }
+      }
+    }
+  ],
+  "benchmark_rankings": [
+    {
+      "benchmark_id": "terminal-bench-science-0.1",
+      "benchmark_name": "Terminal-Bench-Science 0.1",
+      "models": [
+        {
+          "model_id": "gpt-6.3-astra",
+          "model_name": "GPT-6.3 Astra",
+          "score": 0.789,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.2-astra",
+          "model_name": "GPT-6.2 Astra",
+          "score": 0.771,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-mythos-5-2",
+          "model_name": "Claude Mythos 5.2",
+          "score": 0.753,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-fable-5-2",
+          "model_name": "Claude Fable 5.2",
+          "score": 0.746,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "score": 0.705,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.2-sol",
+          "model_name": "GPT-6.2 Sol",
+          "score": 0.68,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "score": 0.648,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "score": 0.646,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-sonnet-5-5",
+          "model_name": "Claude Sonnet 5.5",
+          "score": 0.599,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-5-5",
+          "model_name": "Claude Opus 5.5",
+          "score": 0.587,
+          "rank": 10,
+          "is_current_model": false
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek-V4.1-Flash-1214",
+          "score": 0.465,
+          "rank": 16,
+          "is_current_model": true
+        }
+      ]
+    }
+  ],
+  "comparison_model": null
+}

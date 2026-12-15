@@ -1,0 +1,876 @@
+{
+  "model_id": "step-5",
+  "name": "Step 5",
+  "model_type": "llm",
+  "organization": {
+    "id": "stepfun",
+    "name": "StepFun",
+    "website": "https://stepfun.com"
+  },
+  "description": "Step 5 is StepFun's flagship multimodal reasoning model for agentic work, succeeding Step 5 Preview. It is a sparse Mixture-of-Experts model with 600B total parameters and 27B active per token, a 1M-token context window, up to 64K output tokens, and text, image, and video input with text output. StepFun positions it for software engineering, professional knowledge work, web design, 3D scenes, and interactive apps, with gains in scientific reasoning, cybersecurity, and AI research tasks while using fewer output tokens than Step 5 Preview. Reasoning is always on with low, medium, high, xhigh, and max effort levels. It supports tool calling, structured outputs (JSON Mode and JSON Schema), prompt caching, and the Chat Completions, Messages, and Responses APIs. Available on the StepFun API as `step-5` from 2026-11-30. No open weights have been published for Step 5, so the license is recorded as proprietary.",
+  "release_date": "2026-11-30",
+  "announcement_date": "2026-11-30",
+  "multimodal": true,
+  "knowledge_cutoff": null,
+  "param_count": 600000000000,
+  "training_tokens": null,
+  "available_in_zeroeval": true,
+  "zeroeval_pricing_tier": null,
+  "reviews_count": 0,
+  "reviews_avg_rating": 0,
+  "license": {
+    "id": "proprietary",
+    "name": "Proprietary",
+    "allow_commercial": false,
+    "description": "Proprietary license - usage restrictions apply"
+  },
+  "model_family": null,
+  "fine_tuned_from": null,
+  "tags": {
+    "moe": "true",
+    "video": "true",
+    "vision": "true",
+    "thinking": "true",
+    "api_model_id": "step-5",
+    "open_weights": "false",
+    "openrouter_slug": "stepfun/step-5",
+    "active_parameters": "27000000000",
+    "max_output_tokens": "64000",
+    "vercel_ai_gateway_id": "stepfun/step-5",
+    "native_context_length": "1000000"
+  },
+  "sources": {
+    "api_ref": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+    "playground": "https://platform.stepfun.ai",
+    "paper": null,
+    "scorecard_blog": null,
+    "repo": "https://github.com/stepfun-ai",
+    "weights": null
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": "aa-briefcase-1.1",
+      "name": "AA-Briefcase v1.1",
+      "description": "AA-Briefcase v1.1 evaluates multi-hour professional office work and reports Elo scores. Kept separate from unversioned AA-Briefcase results.",
+      "categories": [
+        "productivity",
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 3000,
+      "score": 1479,
+      "normalized_score": 0.493,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://artificialanalysis.ai/models/step-5",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "all",
+      "analysis_method": "AA-Briefcase v1.1 overall Elo 1479.39 (95% CI 1468.58 to 1490.20), independently run by Artificial Analysis (max_score 3000).",
+      "verification_date": null,
+      "verification_notes": "Third-party evaluation by Artificial Analysis; not reproduced by LLM Stats."
+    },
+    {
+      "benchmark_id": "aa-omniscience-index",
+      "name": "AA-Omniscience Index",
+      "description": "AA-Omniscience Index is Artificial Analysis's knowledge-reliability metric. It rewards correct answers, penalizes hallucinations, and does not penalize abstention. Scores range from -100 to 100, where 0 means as many correct as incorrect answers.",
+      "categories": [
+        "knowledge",
+        "reasoning",
+        "science"
+      ],
+      "modality": "text",
+      "max_score": 200,
+      "score": 32.1,
+      "normalized_score": null,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://artificialanalysis.ai/models/step-5",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "all",
+      "analysis_method": "AA-Omniscience v1.1 signed index 32.1 (-100..100; accuracy 50.1%, hallucination rate 36.1%). Independently run by Artificial Analysis; normalized_score left null.",
+      "verification_date": null,
+      "verification_notes": "Third-party evaluation by Artificial Analysis; not reproduced by LLM Stats."
+    },
+    {
+      "benchmark_id": "artificial-analysis",
+      "name": "Artificial Analysis",
+      "description": "Artificial Analysis benchmark evaluates AI models across quality, speed, and pricing dimensions, providing a composite assessment of model capabilities for real-world usage.",
+      "categories": [
+        "general"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.404,
+      "normalized_score": 0.404,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://artificialanalysis.ai/models/step-5",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "all",
+      "analysis_method": "Artificial Analysis Intelligence Index v5.0.2. Score 40.4 (AA-Briefcase v1.1, AutomationBench-AA, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf, HLE-Diamond, CritPt v2 Hard, Terminal-Bench-Science 0.1). Independently run by Artificial Analysis on the StepFun API.",
+      "verification_date": null,
+      "verification_notes": "Third-party evaluation by Artificial Analysis; not reproduced by LLM Stats."
+    },
+    {
+      "benchmark_id": "automationbench-aa",
+      "name": "AutomationBench-AA",
+      "description": "AutomationBench-AA is Artificial Analysis's independently run version of AutomationBench, covering 657 real-world SaaS workflow tasks across 40 simulated applications (e.g. Gmail, Slack, Salesforce, HubSpot). It scores the share of objectives an agent completes without violating business guardrails, using a private held-out task set.",
+      "categories": [
+        "reasoning",
+        "agents",
+        "tool_calling"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.655,
+      "normalized_score": 0.655,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://artificialanalysis.ai/models/step-5",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "all",
+      "analysis_method": "AutomationBench-AA score 65.5% as listed by Artificial Analysis (partial score metric, the same metric AA lists as 51.0% for Step 5 Preview). Independently run by Artificial Analysis.",
+      "verification_date": null,
+      "verification_notes": "Third-party evaluation by Artificial Analysis; not reproduced by LLM Stats."
+    },
+    {
+      "benchmark_id": "gdp-pdf",
+      "name": "GDP.pdf",
+      "description": "GDP.pdf is a knowledge-work vision benchmark that evaluates models on economically valuable professional tasks presented as visual documents (PDFs), testing document-based reasoning, chart and table interpretation, and problem solving without tools.",
+      "categories": [
+        "multimodal",
+        "reasoning",
+        "general",
+        "vision"
+      ],
+      "modality": "multimodal",
+      "max_score": 1,
+      "score": 0.178,
+      "normalized_score": 0.178,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://artificialanalysis.ai/models/step-5",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "all",
+      "analysis_method": "GDP.pdf all-pass rate 17.8%, independently run by Artificial Analysis.",
+      "verification_date": null,
+      "verification_notes": "Third-party evaluation by Artificial Analysis; not reproduced by LLM Stats."
+    },
+    {
+      "benchmark_id": "mmmu-pro",
+      "name": "MMMU-Pro",
+      "description": "A more robust multi-discipline multimodal understanding benchmark that enhances MMMU through a three-step process: filtering text-only answerable questions, augmenting candidate options, and introducing vision-only input settings. Achieves significantly lower model performance (16.8-26.9%) compared to original MMMU, providing more rigorous evaluation that closely mimics real-world scenarios.",
+      "categories": [
+        "multimodal",
+        "reasoning",
+        "general",
+        "vision"
+      ],
+      "modality": "multimodal",
+      "max_score": 1,
+      "score": 0.76,
+      "normalized_score": 0.76,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://artificialanalysis.ai/models/step-5",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "all",
+      "analysis_method": "MMMU-Pro 76.0%, independently run by Artificial Analysis.",
+      "verification_date": null,
+      "verification_notes": "Third-party evaluation by Artificial Analysis; not reproduced by LLM Stats."
+    },
+    {
+      "benchmark_id": "omniscience",
+      "name": "OmniScience",
+      "description": "OmniScience is a broad scientific knowledge and reasoning benchmark that measures both answer accuracy and non-hallucination (calibrated abstention) across science domains.",
+      "categories": [
+        "knowledge",
+        "reasoning",
+        "science"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.501,
+      "normalized_score": 0.501,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://artificialanalysis.ai/models/step-5",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "all",
+      "analysis_method": "AA-Omniscience v1.1 accuracy 50.1%, independently run by Artificial Analysis.",
+      "verification_date": null,
+      "verification_notes": "Third-party evaluation by Artificial Analysis; not reproduced by LLM Stats."
+    },
+    {
+      "benchmark_id": "omniscience-non-hallucination-rate",
+      "name": "OmniScience (non-hallucination rate)",
+      "description": "OmniScience variant that reports the non-hallucination rate, defined as one minus the hallucination rate.",
+      "categories": [
+        "knowledge",
+        "reasoning",
+        "science"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.639,
+      "normalized_score": 0.639,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://artificialanalysis.ai/models/step-5",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "all",
+      "analysis_method": "AA-Omniscience v1.1 non-hallucination rate 63.9% (1 - hallucination rate 36.1%), independently run by Artificial Analysis.",
+      "verification_date": null,
+      "verification_notes": "Third-party evaluation by Artificial Analysis; not reproduced by LLM Stats."
+    },
+    {
+      "benchmark_id": "terminal-bench-science-0.1",
+      "name": "Terminal-Bench-Science 0.1",
+      "description": "Terminal-Bench-Science 0.1 is a Stanford-led community benchmark of 70 tasks drawn from scientific research workflows across the life, physical, earth, mathematical, and engineering sciences. Tasks are authored and reviewed by scientists and researchers; scores are typically reported as accuracy with relatively large standard error due to strongly bimodal per-task outcomes.",
+      "categories": [
+        "reasoning",
+        "general",
+        "agents",
+        "code",
+        "tool_calling"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.229,
+      "normalized_score": 0.229,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://artificialanalysis.ai/models/step-5",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "all",
+      "analysis_method": "Terminal-Bench-Science 0.1 accuracy 22.9%, independently run by Artificial Analysis.",
+      "verification_date": null,
+      "verification_notes": "Third-party evaluation by Artificial Analysis; not reproduced by LLM Stats."
+    }
+  ],
+  "providers": [
+    {
+      "provider_id": "stepfun",
+      "name": "StepFun",
+      "website": "https://platform.stepfun.com",
+      "deprecated": false,
+      "deprecated_at": null,
+      "pricing": {
+        "input_per_million": 1,
+        "cached_input_per_million": 0.1,
+        "cache_write_per_million": null,
+        "output_per_million": 2.7,
+        "per_image": null,
+        "per_second_video_720p": null,
+        "per_second_video_1080p": null,
+        "per_second_video_high": null,
+        "per_minute_audio": null,
+        "per_million_chars": null
+      },
+      "pricing_options": [],
+      "quantization": null,
+      "limits": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 64000
+      },
+      "performance": {
+        "throughput": null,
+        "latency": null
+      },
+      "features": {
+        "web_search": null,
+        "function_calling": null,
+        "structured_output": null,
+        "code_execution": null,
+        "batch_inference": null,
+        "finetuning": null
+      },
+      "modalities": {
+        "input": {
+          "text": true,
+          "image": true,
+          "audio": false,
+          "video": true
+        },
+        "output": {
+          "text": true,
+          "image": false,
+          "audio": false,
+          "video": false
+        }
+      }
+    }
+  ],
+  "benchmark_rankings": [
+    {
+      "benchmark_id": "aa-briefcase-1.1",
+      "benchmark_name": "AA-Briefcase v1.1",
+      "models": [
+        {
+          "model_id": "claude-opus-5-5",
+          "model_name": "Claude Opus 5.5",
+          "score": 1822,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-sonnet-5-5",
+          "model_name": "Claude Sonnet 5.5",
+          "score": 1811,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-fable-5-2",
+          "model_name": "Claude Fable 5.2",
+          "score": 1785,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "score": 1678,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "grok-4.7",
+          "model_name": "Grok 4.7",
+          "score": 1657,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "ergo-1.0",
+          "model_name": "Ergo 1.0",
+          "score": 1615,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-haiku-5-5",
+          "model_name": "Claude Haiku 5.5",
+          "score": 1578,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "qwen4-35b-a3b",
+          "model_name": "Qwen4-35B-A3B",
+          "score": 1486,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "step-5",
+          "model_name": "Step 5",
+          "score": 1479,
+          "rank": 9,
+          "is_current_model": true
+        },
+        {
+          "model_id": "inkling-2-mini",
+          "model_name": "Inkling 2 Mini",
+          "score": 1263,
+          "rank": 10,
+          "is_current_model": false
+        }
+      ]
+    },
+    {
+      "benchmark_id": "artificial-analysis",
+      "benchmark_name": "Artificial Analysis",
+      "models": [
+        {
+          "model_id": "gpt-6.3-astra",
+          "model_name": "GPT-6.3 Astra",
+          "score": 0.64,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.6-sol",
+          "model_name": "GPT-5.6 Sol",
+          "score": 0.59,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM-5.3-Flash",
+          "score": 0.57,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-full",
+          "model_name": "Muse Wonder Full",
+          "score": 0.56,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-3.7-flash",
+          "model_name": "Gemini 3.7 Flash",
+          "score": 0.56,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-full-1.0",
+          "model_name": "Muse Wonder Full",
+          "score": 0.56,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.6-terra",
+          "model_name": "GPT-5.6 Terra",
+          "score": 0.55,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "grok-4.5",
+          "model_name": "Grok 4.5",
+          "score": 0.54,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-1.0",
+          "model_name": "Muse Wonder",
+          "score": 0.52,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder",
+          "model_name": "Muse Wonder",
+          "score": 0.52,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "step-5",
+          "model_name": "Step 5",
+          "score": 0.404,
+          "rank": 14,
+          "is_current_model": true
+        }
+      ]
+    },
+    {
+      "benchmark_id": "automationbench-aa",
+      "benchmark_name": "AutomationBench-AA",
+      "models": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "score": 0.733,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "ergo-1.0",
+          "model_name": "Ergo 1.0",
+          "score": 0.7,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "step-5",
+          "model_name": "Step 5",
+          "score": 0.655,
+          "rank": 3,
+          "is_current_model": true
+        },
+        {
+          "model_id": "qwen4-35b-a3b",
+          "model_name": "Qwen4-35B-A3B",
+          "score": 0.579,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "grok-4.5",
+          "model_name": "Grok 4.5",
+          "score": 0.514,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-full-1.0",
+          "model_name": "Muse Wonder Full",
+          "score": 0.454,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-full",
+          "model_name": "Muse Wonder Full",
+          "score": 0.454,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-ember-1.1",
+          "model_name": "Muse Ember 1.1",
+          "score": 0.422,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "inkling-2-mini",
+          "model_name": "Inkling 2 Mini",
+          "score": 0.418,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder",
+          "model_name": "Muse Wonder",
+          "score": 0.391,
+          "rank": 10,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-1.0",
+          "model_name": "Muse Wonder",
+          "score": 0.391,
+          "rank": 10,
+          "is_current_model": false
+        }
+      ]
+    },
+    {
+      "benchmark_id": "gdp-pdf",
+      "benchmark_name": "GDP.pdf",
+      "models": [
+        {
+          "model_id": "claude-sonnet-5",
+          "model_name": "Claude Sonnet 5",
+          "score": 0.816,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-3.8-flash",
+          "model_name": "Gemini 3.8 Flash",
+          "score": 0.35,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "score": 0.346,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-3.7-flash",
+          "model_name": "Gemini 3.7 Flash",
+          "score": 0.34,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-full",
+          "model_name": "Muse Wonder Full",
+          "score": 0.332,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-full-1.0",
+          "model_name": "Muse Wonder Full",
+          "score": 0.332,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.1-sol",
+          "model_name": "GPT-6.1 Sol",
+          "score": 0.32,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder",
+          "model_name": "Muse Wonder",
+          "score": 0.308,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-1.0",
+          "model_name": "Muse Wonder",
+          "score": 0.308,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.6-sol",
+          "model_name": "GPT-5.6 Sol",
+          "score": 0.307,
+          "rank": 10,
+          "is_current_model": false
+        },
+        {
+          "model_id": "step-5",
+          "model_name": "Step 5",
+          "score": 0.178,
+          "rank": 17,
+          "is_current_model": true
+        }
+      ]
+    },
+    {
+      "benchmark_id": "mmmu-pro",
+      "benchmark_name": "MMMU-Pro",
+      "models": [
+        {
+          "model_id": "gpt-6.1-sol",
+          "model_name": "GPT-6.1 Sol",
+          "score": 0.8595,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "score": 0.841,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-3.5-flash",
+          "model_name": "Gemini 3.5 Flash",
+          "score": 0.836,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.5",
+          "model_name": "GPT-5.5",
+          "score": 0.832,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.6-sol",
+          "model_name": "GPT-5.6 Sol",
+          "score": 0.83,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "seed-2.1-pro",
+          "model_name": "Seed 2.1 Pro",
+          "score": 0.827,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "qwen3.8-max",
+          "model_name": "Qwen3.8 Max",
+          "score": 0.823,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "seed-2.1-turbo",
+          "model_name": "Seed 2.1 Turbo",
+          "score": 0.822,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "kimi-k3",
+          "model_name": "Kimi K3",
+          "score": 0.816,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "inkling-2-small",
+          "model_name": "Inkling 2 Small",
+          "score": 0.816,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "step-5",
+          "model_name": "Step 5",
+          "score": 0.76,
+          "rank": 32,
+          "is_current_model": true
+        }
+      ]
+    },
+    {
+      "benchmark_id": "omniscience",
+      "benchmark_name": "OmniScience",
+      "models": [
+        {
+          "model_id": "nemotron-3-ultra-550b-a55b",
+          "model_name": "Nemotron 3 Ultra (550B A55B)",
+          "score": 0.787,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "grok-4.5",
+          "model_name": "Grok 4.5",
+          "score": 0.52,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "step-5",
+          "model_name": "Step 5",
+          "score": 0.501,
+          "rank": 3,
+          "is_current_model": true
+        },
+        {
+          "model_id": "mercury-3",
+          "model_name": "Mercury 3",
+          "score": 0.4644,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "nemotron-3.5-super-vl-120b-a12b",
+          "model_name": "Nemotron 3.5 Super VL (120B A12B)",
+          "score": 0.262,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "k2-horizon-375b-a23b",
+          "model_name": "K2 Horizon 375B-A23B",
+          "score": 0.23,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "k2-horizon-mova-36b-a4b",
+          "model_name": "K2 Horizon MoVA 36B-A4B",
+          "score": 0.188,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "k2-horizon-32b",
+          "model_name": "K2 Horizon 32B",
+          "score": 0.182,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "nemotron-3.5-lightning-30b-a3b",
+          "model_name": "Nemotron 3.5 Lightning (30B A3B)",
+          "score": 0.175,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "nemotron-3.5-bolt-74b-a9b-24gb",
+          "model_name": "Nemotron 3.5 Bolt (74B A9B 24GB)",
+          "score": 0.169,
+          "rank": 10,
+          "is_current_model": false
+        }
+      ]
+    },
+    {
+      "benchmark_id": "terminal-bench-science-0.1",
+      "benchmark_name": "Terminal-Bench-Science 0.1",
+      "models": [
+        {
+          "model_id": "gpt-6.3-astra",
+          "model_name": "GPT-6.3 Astra",
+          "score": 0.789,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.2-astra",
+          "model_name": "GPT-6.2 Astra",
+          "score": 0.771,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-mythos-5-2",
+          "model_name": "Claude Mythos 5.2",
+          "score": 0.753,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-fable-5-2",
+          "model_name": "Claude Fable 5.2",
+          "score": 0.746,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "score": 0.705,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.2-sol",
+          "model_name": "GPT-6.2 Sol",
+          "score": 0.68,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "score": 0.648,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "score": 0.646,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-sonnet-5-5",
+          "model_name": "Claude Sonnet 5.5",
+          "score": 0.599,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-5-5",
+          "model_name": "Claude Opus 5.5",
+          "score": 0.587,
+          "rank": 10,
+          "is_current_model": false
+        },
+        {
+          "model_id": "step-5",
+          "model_name": "Step 5",
+          "score": 0.229,
+          "rank": 18,
+          "is_current_model": true
+        }
+      ]
+    }
+  ],
+  "comparison_model": null,
+  "openrouter_id": "stepfun/step-5"
+}

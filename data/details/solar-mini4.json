@@ -7,7 +7,7 @@
     "name": "Upstage",
     "website": "https://www.upstage.ai"
   },
-  "description": "Solar Mini 4 is Upstage's cost-efficient proprietary MoE language model (35B total / 3B active) for agentic use where speed and cost matter. API id solar-mini4 (version solar-mini4-260922). Text→text with English, Korean, and Japanese; reasoning mode, tool calling, and structured outputs. Upstage Console docs: 512K context, up to 128K max output, February 2026 training cutoff. List pricing $0.10 input / $0.40 output / $0.01 cached per 1M tokens. Independent Artificial Analysis benches (not vendor self-report): AA-LCR 83.3, SciCode 47.6, HLE text-only 25.8, Terminal-Bench 4.0 1.0, GDPval-AA v2.1 1072 Elo, AA-Briefcase v1.1 872 Elo. No separate Upstage-published bench table found beyond console/product claims; AA rows stored as third-party.",
+  "description": "Solar Mini 4 is Upstage's cost-efficient proprietary MoE language model (35B total / 3B active) for agentic use where speed and cost matter. API id solar-mini4 (version solar-mini4-260922). Text→text with English, Korean, and Japanese; reasoning mode, tool calling, and structured outputs. Upstage Console docs: 512K context, up to 128K max output, February 2026 training cutoff. List pricing $0.10 input / $0.40 output / $0.01 cached per 1M tokens. Independent Artificial Analysis benches (not vendor self-report): AA-LCR 83.3, SciCode 47.6, HLE text-only 25.8, Terminal-Bench 4.0 1.0, GDPval-AA v2.1 1072 Elo, AA-Briefcase v1.1 872 Elo. No separate Upstage-published bench table found beyond console/product claims; AA rows stored as third-party. As of 2026-12-03 (KST), the solar-mini-4 and solar-mini4 aliases route to Solar Mini 4.5. To keep using this Solar Mini 4 checkpoint, call solar-mini-4-260922 (also accepted as solar-mini4-260922). Upstage will fully deprecate this checkpoint on 2026-12-30 (KST), after which requests naming it will return an error. OpenRouter has removed the upstage/solar-mini4 listing; first-party Upstage Console access remains until that date.",
   "release_date": "2026-09-22",
   "announcement_date": "2026-09-22",
   "multimodal": false,
@@ -29,7 +29,7 @@
   "tags": {
     "moe": "true",
     "thinking": "true",
-    "api_model_id": "solar-mini4",
+    "api_model_id": "solar-mini-4-260922",
     "api_version_id": "solar-mini4-260922",
     "active_parameters": "3000000000",
     "max_output_tokens": "131072",
@@ -184,8 +184,8 @@
       "provider_id": "upstage",
       "name": "Upstage",
       "website": "https://www.upstage.ai",
-      "deprecated": false,
-      "deprecated_at": null,
+      "deprecated": true,
+      "deprecated_at": "2026-12-30T00:00:00+00:00",
       "pricing": {
         "input_per_million": 0.1,
         "cached_input_per_million": 0.01,
@@ -233,6 +233,89 @@
     }
   ],
   "benchmark_rankings": [
+    {
+      "benchmark_id": "aa-briefcase-1.1",
+      "benchmark_name": "AA-Briefcase v1.1",
+      "models": [
+        {
+          "model_id": "claude-opus-5-5",
+          "model_name": "Claude Opus 5.5",
+          "score": 1822,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-sonnet-5-5",
+          "model_name": "Claude Sonnet 5.5",
+          "score": 1811,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-fable-5-2",
+          "model_name": "Claude Fable 5.2",
+          "score": 1785,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "score": 1678,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "grok-4.7",
+          "model_name": "Grok 4.7",
+          "score": 1657,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "ergo-1.0",
+          "model_name": "Ergo 1.0",
+          "score": 1615,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-haiku-5-5",
+          "model_name": "Claude Haiku 5.5",
+          "score": 1578,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "qwen4-35b-a3b",
+          "model_name": "Qwen4-35B-A3B",
+          "score": 1486,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "step-5",
+          "model_name": "Step 5",
+          "score": 1479,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "inkling-2-mini",
+          "model_name": "Inkling 2 Mini",
+          "score": 1263,
+          "rank": 10,
+          "is_current_model": false
+        },
+        {
+          "model_id": "solar-mini4",
+          "model_name": "Solar Mini 4",
+          "score": 872,
+          "rank": 11,
+          "is_current_model": true
+        }
+      ]
+    },
     {
       "benchmark_id": "aa-lcr",
       "benchmark_name": "AA-LCR",
@@ -287,15 +370,15 @@
           "is_current_model": false
         },
         {
-          "model_id": "nemotron-labs-dory-1.0-4b",
-          "model_name": "Nemotron Labs Dory 1.0 (4B)",
+          "model_id": "solar-pro4",
+          "model_name": "Solar Pro 4",
           "score": 0.71,
           "rank": 8,
           "is_current_model": false
         },
         {
-          "model_id": "solar-pro4",
-          "model_name": "Solar Pro 4",
+          "model_id": "nemotron-labs-dory-1.0-4b",
+          "model_name": "Nemotron Labs Dory 1.0 (4B)",
           "score": 0.71,
           "rank": 8,
           "is_current_model": false
@@ -363,15 +446,15 @@
           "is_current_model": false
         },
         {
-          "model_id": "hy4-preview",
-          "model_name": "Hy4 preview",
+          "model_id": "minimax-m3.1-flash",
+          "model_name": "MiniMax M3.1 Flash",
           "score": 0.434,
           "rank": 8,
           "is_current_model": false
         },
         {
-          "model_id": "minimax-m3.1-flash",
-          "model_name": "MiniMax M3.1 Flash",
+          "model_id": "hy4-preview",
+          "model_name": "Hy4 preview",
           "score": 0.434,
           "rank": 8,
           "is_current_model": false
@@ -387,7 +470,7 @@
           "model_id": "solar-mini4",
           "model_name": "Solar Mini 4",
           "score": 0.258,
-          "rank": 14,
+          "rank": 15,
           "is_current_model": true
         }
       ]

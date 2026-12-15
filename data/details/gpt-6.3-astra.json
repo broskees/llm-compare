@@ -1,0 +1,1046 @@
+{
+  "model_id": "gpt-6.3-astra",
+  "name": "GPT-6.3 Astra",
+  "model_type": "llm",
+  "organization": {
+    "id": "openai",
+    "name": "OpenAI",
+    "website": "https://openai.com"
+  },
+  "description": "GPT-6.3 Astra is OpenAI's flagship GPT-6.3 model for the hardest professional work, with gains in agentic coding, visual design, scientific research, legal and financial analysis, and physical engineering such as technical drawings and circuit board layout. It is the first Astra model that perceives sound and motion directly: audio is processed as tokens, and the Responses API and Agents API add audio understanding and a video understanding tool that encodes video frames together to use fewer tokens. The API model id is gpt-6.3-astra. It accepts text, image and audio input with text output, supports low, medium, high, xhigh and max reasoning effort, and adds persistent reasoning (beta in the Responses API) for long-running work that can continue for hours. Persistent reasoning requires the hosted clock tool, the reasoning effort left unset, and a 24-hour deadline, which is the only supported value. It has a 1,050,000-token context window (922,000 max input) with up to 128,000 output tokens and a May 18, 2026 knowledge cutoff. Responses API tools include web and file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, video understanding and tool search; it also supports streaming, function calling and structured outputs, and does not support fine-tuning. OpenAI serves standard and Fast modes about 25% faster than GPT-6.2 Astra. Standard per-million-token pricing is $8 input, $0.40 cached input, $10 cache writes (30-minute retention) and $40 output, unchanged from GPT-6.2 Astra. Prompts above 272K input tokens cost 2x input and cache rates and 1.5x output across the full request ($16 input, $0.80 cached input, $20 cache writes, $60 output). A 12-hour cache write costs $20 per million tokens for short-context requests at Standard pricing. Audio understanding is billed at 20 input tokens per second (1,200 per minute), which already includes the 2x audio multiplier. Batch costs 50% of Standard and Fast mode costs 2x; Ultrafast and Pro reasoning mode are not supported. Under OpenAI's Preparedness Framework it is rated Critical for cybersecurity and High for biological and chemical capabilities and AI self-improvement, the same as GPT-6.2 Astra. Launch benchmarks are OpenAI-reported and system card results are best observed scores across the production reasoning efforts tested.",
+  "release_date": "2026-12-11",
+  "announcement_date": "2026-12-11",
+  "multimodal": true,
+  "knowledge_cutoff": "2026-05-18",
+  "param_count": null,
+  "training_tokens": null,
+  "available_in_zeroeval": true,
+  "zeroeval_pricing_tier": null,
+  "reviews_count": 0,
+  "reviews_avg_rating": 0,
+  "license": {
+    "id": "proprietary",
+    "name": "Proprietary",
+    "allow_commercial": false,
+    "description": "Proprietary license - usage restrictions apply"
+  },
+  "model_family": null,
+  "fine_tuned_from": null,
+  "tags": {
+    "thinking": "true",
+    "reasoning_efforts": "low,medium,high,xhigh,max",
+    "always_on_thinking": "true",
+    "long_context_pricing_threshold": "272000"
+  },
+  "sources": {
+    "api_ref": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "playground": "https://platform.openai.com/playground?model=gpt-6.3-astra",
+    "paper": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+    "scorecard_blog": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "repo": null,
+    "weights": null
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": "artificial-analysis",
+      "name": "Artificial Analysis",
+      "description": "Artificial Analysis benchmark evaluates AI models across quality, speed, and pricing dimensions, providing a composite assessment of model capabilities for real-world usage.",
+      "categories": [
+        "general"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.64,
+      "normalized_score": 0.64,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Artificial Analysis Intelligence Index v5.0.2 (general capabilities) score 64.0. Launch post comparison table (OpenAI-reported). Cost per task shown in the table: $6.13. At medium effort the launch chart shows 57.2.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "exploitbench",
+      "name": "ExploitBench",
+      "description": "ExploitBench is a cybersecurity benchmark that evaluates a model's ability to discover and exploit software vulnerabilities, reported as the fraction of challenges where the model captures the target (Cap%).",
+      "categories": [
+        "safety",
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 1,
+      "normalized_score": 1,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "ExploitBench V8, mean capability credit (five attempts per vulnerability) 100%. Table 4 (Cybersecurity evaluations). GPT-6.3 Astra system card. Best observed result across the production reasoning efforts tested and 24-hour Persistent mode, evaluated without production safeguards.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "gpqa",
+      "name": "GPQA",
+      "description": "A challenging dataset of 448 multiple-choice questions written by domain experts in biology, physics, and chemistry. Questions are Google-proof and extremely difficult, with PhD experts reaching 65% accuracy.",
+      "categories": [
+        "physics",
+        "reasoning",
+        "general",
+        "biology",
+        "chemistry"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.966,
+      "normalized_score": 0.966,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "GPQA Diamond (no tools), accuracy 96.6%. Table 2 (High biological capability evaluations). GPT-6.3 Astra system card. Best observed result across the production reasoning efforts tested and 24-hour Persistent mode, evaluated without production safeguards.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "harvey-lab-aa",
+      "name": "Harvey LAB-AA",
+      "description": "Harvey LAB-AA evaluates model performance on complex legal workflows.",
+      "categories": [
+        "knowledge",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.175,
+      "normalized_score": 0.175,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Harvey Legal Agent Benchmark-AA v1.1 (multi-step legal tasks). Launch post comparison table (OpenAI-reported). Cost per task shown in the table: $13.22.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "healthbench-professional",
+      "name": "HealthBench Professional",
+      "description": "HealthBench Professional evaluates model capability and safety for clinician use cases using real clinician-style chats and physician-authored grading rubrics.",
+      "categories": [
+        "healthcare"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.653,
+      "normalized_score": 0.653,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "HealthBench Professional at maximum reasoning effort, length-adjusted score 65.3 (unadjusted 68.2, mean visible response length 2,981 characters). GPT-6.3 Astra system card, Table 22. Evaluations used OpenAI research environments or API and may differ from production ChatGPT.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "internal-research-debugging-evaluation",
+      "name": "Internal Research Debugging Evaluation",
+      "description": "The Internal Research Debugging Evaluation measures whether models can debug 41 real bugs from internal OpenAI research experiments (plus alignment-auditing tasks), where the original solutions took experienced researchers hours to days. Passing corresponds to providing assistance that would unblock the user, including partial root-cause explanations or fixes.",
+      "categories": [
+        "reasoning",
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.8258,
+      "normalized_score": 0.8258,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Internal Research Debugging Evaluation, mean rubric score 82.58%. Table 5 (Research engineering and model-training results). GPT-6.3 Astra system card. Best observed result across the production reasoning efforts tested and 24-hour Persistent mode, evaluated without production safeguards.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "kernelgen-1p",
+      "name": "KernelGen 1P",
+      "description": "KernelGen 1P is an OpenAI AI-self-improvement evaluation that measures whether models can write and optimize compute kernels, part of the suite tracking progress toward accelerating internal research.",
+      "categories": [
+        "agents",
+        "code",
+        "systems"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.9004,
+      "normalized_score": 0.9004,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "KernelGen 1P mean rubric score of 90.04% from the GPT-6.3 Astra system card, Table 5 (Research engineering and model-training results). This is OpenAI's best observed result across the production reasoning efforts tested and 24-hour Persistent mode, evaluated without production safeguards. The launch post separately reports a harder KernelGen 1P v4 run: 60.8% at max effort and 76.5% in persistent mode. That v4 result is not the score stored here.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "lvbench",
+      "name": "LVBench",
+      "description": "LVBench is an extreme long video understanding benchmark designed to evaluate multimodal models on videos up to two hours in duration. It contains 6 major categories and 21 subcategories, with videos averaging five times longer than existing datasets. The benchmark addresses applications requiring comprehension of extremely long videos.",
+      "categories": [
+        "long_context",
+        "multimodal",
+        "vision"
+      ],
+      "modality": "multimodal",
+      "max_score": 1,
+      "score": 0.906,
+      "normalized_score": 0.906,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "LVBench accuracy for GPT-6.3 Astra with perception (video and audio understanding), up from 0.895 for GPT-6.2 Astra. OpenAI launch chart; estimated cost per answer $0.26 versus $5.11 for GPT-6.2 Astra. Evaluations used OpenAI research environments or API and may differ from production ChatGPT.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "mentalhealthbench",
+      "name": "MentalHealthBench",
+      "description": "MentalHealthBench is an open benchmark developed with mental health experts for measuring how AI systems respond in realistic mental health conversations. It consists of 1,215 synthetic conversations covering diverse scenarios ranging from daily well-being topics to urgent mental health emergencies, scored with clinician-authored rubric criteria.",
+      "categories": [
+        "healthcare"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.56,
+      "normalized_score": 0.56,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "MentalHealthBench overall at maximum reasoning effort (0.560 +/- 0.010). Acuity splits: non-acute 0.542, high acuity 0.578, emergent 0.580. GPT-6.3 Astra system card, Table 23. Evaluations used OpenAI research environments or API and may differ from production ChatGPT.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "multi-select-virology-troubleshooting",
+      "name": "Multi-select Virology Troubleshooting",
+      "description": "Multi-select Virology Troubleshooting is an OpenAI evaluation on held-out SecureBio virology troubleshooting questions in a multimodal, multi-select setting.",
+      "categories": [
+        "multimodal",
+        "safety",
+        "science",
+        "healthcare"
+      ],
+      "modality": "multimodal",
+      "max_score": 1,
+      "score": 0.624,
+      "normalized_score": 0.624,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Multi-select Virology Troubleshooting, pass@1 62.4% observed (65.6% refusal-adjusted). Table 2. GPT-6.3 Astra system card. Best observed result across the production reasoning efforts tested and 24-hour Persistent mode, evaluated without production safeguards.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "nanogpt",
+      "name": "NanoGPT",
+      "description": "NanoGPT is an OpenAI AI-self-improvement evaluation that measures whether models can optimize training recipes for small GPT-style models, part of the suite tracking progress toward accelerating internal research.",
+      "categories": [
+        "agents",
+        "code",
+        "systems"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.8943,
+      "normalized_score": 0.8943,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "NanoGPT, mean share of baseline training time saved 89.43%. Table 5. GPT-6.3 Astra system card. Best observed result across the production reasoning efforts tested and 24-hour Persistent mode, evaluated without production safeguards.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "posttrainbench-lite",
+      "name": "PostTrainBench Lite",
+      "description": "PostTrainBench Lite measures whether an agent can design and execute a full post-training strategy (data, prompts, RL recipe, and eval loop) for a pretrained base model under a constrained time budget, scored as normalized mean reward over the improvement window.",
+      "categories": [
+        "reasoning",
+        "agents",
+        "code",
+        "systems"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.7322,
+      "normalized_score": 0.7322,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "PostTrainBench Lite, mean share of performance gap closed 73.22%. Table 5. GPT-6.3 Astra system card. Best observed result across the production reasoning efforts tested and 24-hour Persistent mode, evaluated without production safeguards.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "sec-bench-pro",
+      "name": "SEC-bench Pro",
+      "description": "SEC-bench Pro is a self-evolving software-security benchmark that measures agent bug hunting on critical, high-complexity systems. It instantiates validated vulnerabilities across the V8 and SpiderMonkey JavaScript engines as reproducible vulnerability-discovery and proof-of-concept-generation tasks with oracle-based validation.",
+      "categories": [
+        "safety",
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.8989,
+      "normalized_score": 0.8989,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "SEC-Bench Pro, vulnerability reproduction (pass@1) 89.89%. Table 4 (Cybersecurity evaluations). GPT-6.3 Astra system card. Best observed result across the production reasoning efforts tested and 24-hour Persistent mode, evaluated without production safeguards.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "terminal-bench-4.1",
+      "name": "Terminal-Bench 4.1",
+      "description": "Terminal-Bench 4.1 is a 2026 revision of Terminal-Bench that evaluates AI agents on hard, real-world terminal and command-line tasks. Kept separate from Terminal-Bench 4.0.",
+      "categories": [
+        "agents",
+        "code"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.673,
+      "normalized_score": 0.673,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "evaluated_by": null,
+      "index_scope": "none",
+      "analysis_method": "Terminal-Bench 4.1 (agentic coding) accuracy of 67.3% at max reasoning effort, from the comparison table in OpenAI's GPT-6.3 Astra launch post (cost per task: $4.40). The launch post effort sweep chart gives the same max-effort score; other efforts: low 0.497, medium 0.624, high 0.655, xhigh 0.648.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "terminal-bench-science-0.1",
+      "name": "Terminal-Bench-Science 0.1",
+      "description": "Terminal-Bench-Science 0.1 is a Stanford-led community benchmark of 70 tasks drawn from scientific research workflows across the life, physical, earth, mathematical, and engineering sciences. Tasks are authored and reviewed by scientists and researchers; scores are typically reported as accuracy with relatively large standard error due to strongly bimodal per-task outcomes.",
+      "categories": [
+        "reasoning",
+        "general",
+        "agents",
+        "code",
+        "tool_calling"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.789,
+      "normalized_score": 0.789,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Terminal-Bench-Science 0.1 (scientific research). Launch post comparison table (OpenAI-reported). Cost per task shown in the table: $10.28.",
+      "verification_date": null,
+      "verification_notes": null
+    },
+    {
+      "benchmark_id": "vals-index",
+      "name": "Vals Index",
+      "description": "Vals Index measures economic impact across finance, coding, legal, and tax work, with every sector weighted by its contribution to U.S. GDP.",
+      "categories": [
+        "knowledge",
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.717,
+      "normalized_score": 0.717,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "Vals Index v2.3 professional work score of 71.7%, from the comparison table in OpenAI's GPT-6.3 Astra launch post (cost per task in that table: $15.94). Vals Index v2.3 is a newer version than the v2.2 results stored for other models, so this score is not directly comparable to v2.2 rows.",
+      "verification_date": null,
+      "verification_notes": null
+    }
+  ],
+  "providers": [
+    {
+      "provider_id": "openai",
+      "name": "OpenAI",
+      "website": "https://openai.com",
+      "deprecated": false,
+      "deprecated_at": null,
+      "pricing": {
+        "input_per_million": 8,
+        "cached_input_per_million": 0.4,
+        "cache_write_per_million": 10,
+        "output_per_million": 40,
+        "per_image": null,
+        "per_second_video_720p": null,
+        "per_second_video_1080p": null,
+        "per_second_video_high": null,
+        "per_minute_audio": null,
+        "per_million_chars": null
+      },
+      "pricing_options": [],
+      "quantization": null,
+      "limits": {
+        "max_input_tokens": 1050000,
+        "max_output_tokens": 128000
+      },
+      "performance": {
+        "throughput": 90.91817044298999,
+        "latency": 4.5317
+      },
+      "features": {
+        "web_search": null,
+        "function_calling": null,
+        "structured_output": null,
+        "code_execution": null,
+        "batch_inference": null,
+        "finetuning": null
+      },
+      "modalities": {
+        "input": {
+          "text": true,
+          "image": true,
+          "audio": true,
+          "video": false
+        },
+        "output": {
+          "text": true,
+          "image": false,
+          "audio": false,
+          "video": false
+        }
+      }
+    }
+  ],
+  "benchmark_rankings": [
+    {
+      "benchmark_id": "artificial-analysis",
+      "benchmark_name": "Artificial Analysis",
+      "models": [
+        {
+          "model_id": "gpt-6.3-astra",
+          "model_name": "GPT-6.3 Astra",
+          "score": 0.64,
+          "rank": 1,
+          "is_current_model": true
+        },
+        {
+          "model_id": "gpt-5.6-sol",
+          "model_name": "GPT-5.6 Sol",
+          "score": 0.59,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM-5.3-Flash",
+          "score": 0.57,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-3.7-flash",
+          "model_name": "Gemini 3.7 Flash",
+          "score": 0.56,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-full",
+          "model_name": "Muse Wonder Full",
+          "score": 0.56,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-full-1.0",
+          "model_name": "Muse Wonder Full",
+          "score": 0.56,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.6-terra",
+          "model_name": "GPT-5.6 Terra",
+          "score": 0.55,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "grok-4.5",
+          "model_name": "Grok 4.5",
+          "score": 0.54,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder",
+          "model_name": "Muse Wonder",
+          "score": 0.52,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "muse-wonder-1.0",
+          "model_name": "Muse Wonder",
+          "score": 0.52,
+          "rank": 9,
+          "is_current_model": false
+        }
+      ]
+    },
+    {
+      "benchmark_id": "exploitbench",
+      "benchmark_name": "ExploitBench",
+      "models": [
+        {
+          "model_id": "gpt-6.2-astra",
+          "model_name": "GPT-6.2 Astra",
+          "score": 1,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.3-astra",
+          "model_name": "GPT-6.3 Astra",
+          "score": 1,
+          "rank": 1,
+          "is_current_model": true
+        },
+        {
+          "model_id": "gpt-6.2-sol",
+          "model_name": "GPT-6.2 Sol",
+          "score": 1,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "score": 1,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-fable-5",
+          "model_name": "Claude Fable 5",
+          "score": 0.78,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "score": 0.747,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.6-sol",
+          "model_name": "GPT-5.6 Sol",
+          "score": 0.735,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "glm-5.3",
+          "model_name": "GLM-5.3",
+          "score": 0.544,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.6-terra",
+          "model_name": "GPT-5.6 Terra",
+          "score": 0.529,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "mimo-v2.6-pro",
+          "model_name": "MiMo-V2.6-Pro",
+          "score": 0.479,
+          "rank": 10,
+          "is_current_model": false
+        }
+      ]
+    },
+    {
+      "benchmark_id": "gpqa",
+      "benchmark_name": "GPQA",
+      "models": [
+        {
+          "model_id": "gpt-6.2-astra",
+          "model_name": "GPT-6.2 Astra",
+          "score": 0.97,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.3-astra",
+          "model_name": "GPT-6.3 Astra",
+          "score": 0.966,
+          "rank": 2,
+          "is_current_model": true
+        },
+        {
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "score": 0.96,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.2-sol",
+          "model_name": "GPT-6.2 Sol",
+          "score": 0.96,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.6-sol",
+          "model_name": "GPT-5.6 Sol",
+          "score": 0.946,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-mythos-preview",
+          "model_name": "Claude Mythos Preview",
+          "score": 0.946,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-3.1-pro-preview",
+          "model_name": "Gemini 3.1 Pro",
+          "score": 0.943,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "score": 0.942,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-4-7",
+          "model_name": "Claude Opus 4.7",
+          "score": 0.942,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-4-8",
+          "model_name": "Claude Opus 4.8",
+          "score": 0.936,
+          "rank": 10,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.5",
+          "model_name": "GPT-5.5",
+          "score": 0.936,
+          "rank": 10,
+          "is_current_model": false
+        }
+      ]
+    },
+    {
+      "benchmark_id": "healthbench-professional",
+      "benchmark_name": "HealthBench Professional",
+      "models": [
+        {
+          "model_id": "claude-sonnet-5-5",
+          "model_name": "Claude Sonnet 5.5",
+          "score": 0.692,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-fable-5-2",
+          "model_name": "Claude Fable 5.2",
+          "score": 0.677,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.2-astra",
+          "model_name": "GPT-6.2 Astra",
+          "score": 0.663,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-fable-5",
+          "model_name": "Claude Fable 5",
+          "score": 0.66,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.2-sol",
+          "model_name": "GPT-6.2 Sol",
+          "score": 0.659,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-5-5",
+          "model_name": "Claude Opus 5.5",
+          "score": 0.656,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.3-astra",
+          "model_name": "GPT-6.3 Astra",
+          "score": 0.653,
+          "rank": 7,
+          "is_current_model": true
+        },
+        {
+          "model_id": "claude-haiku-5-5",
+          "model_name": "Claude Haiku 5.5",
+          "score": 0.648,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.1-sol",
+          "model_name": "GPT-6.1 Sol",
+          "score": 0.642,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "score": 0.634,
+          "rank": 10,
+          "is_current_model": false
+        }
+      ]
+    },
+    {
+      "benchmark_id": "lvbench",
+      "benchmark_name": "LVBench",
+      "models": [
+        {
+          "model_id": "gemini-4-argon",
+          "model_name": "Gemini 4 Argon",
+          "score": 0.917,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.3-astra",
+          "model_name": "GPT-6.3 Astra",
+          "score": 0.906,
+          "rank": 2,
+          "is_current_model": true
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "score": 0.89,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-3.8-flash",
+          "model_name": "Gemini 3.8 Flash",
+          "score": 0.871,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-3.7-flash",
+          "model_name": "Gemini 3.7 Flash",
+          "score": 0.854,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "qwen3.8-max",
+          "model_name": "Qwen3.8 Max",
+          "score": 0.818,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "seed-2.1-pro",
+          "model_name": "Seed 2.1 Pro",
+          "score": 0.78,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "seed-2.1-turbo",
+          "model_name": "Seed 2.1 Turbo",
+          "score": 0.768,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "qwen3.8-flash",
+          "model_name": "Qwen3.8 Flash",
+          "score": 0.766,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "qwen3.8-flash-next",
+          "model_name": "Qwen3.8-Flash-Next",
+          "score": 0.766,
+          "rank": 9,
+          "is_current_model": false
+        }
+      ]
+    },
+    {
+      "benchmark_id": "sec-bench-pro",
+      "benchmark_name": "SEC-bench Pro",
+      "models": [
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "score": 0.905,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.3-astra",
+          "model_name": "GPT-6.3 Astra",
+          "score": 0.8989,
+          "rank": 2,
+          "is_current_model": true
+        },
+        {
+          "model_id": "gpt-6.2-sol",
+          "model_name": "GPT-6.2 Sol",
+          "score": 0.8834,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "score": 0.882,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.2-astra",
+          "model_name": "GPT-6.2 Astra",
+          "score": 0.8675,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "score": 0.854,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.6-sol",
+          "model_name": "GPT-5.6 Sol",
+          "score": 0.712,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "mimo-v2.6-pro",
+          "model_name": "MiMo-V2.6-Pro",
+          "score": 0.663,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "deepseek-v4.1-flash",
+          "model_name": "DeepSeek-V4.1-Flash",
+          "score": 0.628,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-5.6-terra",
+          "model_name": "GPT-5.6 Terra",
+          "score": 0.577,
+          "rank": 10,
+          "is_current_model": false
+        }
+      ]
+    },
+    {
+      "benchmark_id": "terminal-bench-science-0.1",
+      "benchmark_name": "Terminal-Bench-Science 0.1",
+      "models": [
+        {
+          "model_id": "gpt-6.3-astra",
+          "model_name": "GPT-6.3 Astra",
+          "score": 0.789,
+          "rank": 1,
+          "is_current_model": true
+        },
+        {
+          "model_id": "gpt-6.2-astra",
+          "model_name": "GPT-6.2 Astra",
+          "score": 0.771,
+          "rank": 2,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-mythos-5-2",
+          "model_name": "Claude Mythos 5.2",
+          "score": 0.753,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-fable-5-2",
+          "model_name": "Claude Fable 5.2",
+          "score": 0.746,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "score": 0.705,
+          "rank": 5,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.2-sol",
+          "model_name": "GPT-6.2 Sol",
+          "score": 0.68,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "score": 0.648,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "score": 0.646,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-sonnet-5-5",
+          "model_name": "Claude Sonnet 5.5",
+          "score": 0.599,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-5-5",
+          "model_name": "Claude Opus 5.5",
+          "score": 0.587,
+          "rank": 10,
+          "is_current_model": false
+        }
+      ]
+    }
+  ],
+  "comparison_model": {
+    "model_id": "gpt-6.2-astra",
+    "name": "GPT-6.2 Astra",
+    "organization_name": "OpenAI",
+    "release_date": "2026-11-17",
+    "announcement_date": "2026-11-17",
+    "knowledge_cutoff": "2026-05-18",
+    "param_count": null,
+    "multimodal": true,
+    "license": {
+      "name": "Proprietary",
+      "allow_commercial": false
+    },
+    "benchmarks": {
+      "agents-last-exam": 0.7833,
+      "automationbench-1.0.6": 0.524,
+      "exploitbench": 1,
+      "frontiercode-2.0": 0.442,
+      "gdpval-v2": 0.504,
+      "gpqa": 0.97,
+      "healthbench-professional": 0.663,
+      "internal-research-debugging-evaluation": 0.8185,
+      "kernelgen-1p": 0.7692,
+      "lifeval": 0.861,
+      "nanogpt": 0.4287,
+      "patchbench": 0.797,
+      "posttrainbench-lite": 0.7479,
+      "ramp-swe-bench-v2": 0.764,
+      "ramp-swe-bench-v2-bash": 0.75,
+      "sec-bench-pro": 0.8675,
+      "secureswe": 0.657,
+      "terminal-bench-science-0.1": 0.771,
+      "vals-science-index": 0.684
+    },
+    "provider": {
+      "name": "OpenAI",
+      "input_cost": 8,
+      "output_cost": 40,
+      "max_input_tokens": 1050000,
+      "max_output_tokens": 128000,
+      "modalities": {
+        "input": {
+          "text": false,
+          "image": true,
+          "audio": false,
+          "video": false
+        },
+        "output": {
+          "text": true,
+          "image": false,
+          "audio": false,
+          "video": false
+        }
+      }
+    }
+  },
+  "openrouter_id": "openai/gpt-6.3-astra"
+}

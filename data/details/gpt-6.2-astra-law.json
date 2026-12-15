@@ -1,0 +1,223 @@
+{
+  "model_id": "gpt-6.2-astra-law",
+  "name": "GPT-6.2 Astra Law",
+  "model_type": "llm",
+  "organization": {
+    "id": "openai",
+    "name": "OpenAI",
+    "website": "https://openai.com"
+  },
+  "description": "GPT-6.2 Astra Law (Astra for Law, November 2026 update) is OpenAI's legal configuration of GPT-6.2 Astra. It pairs GPT-6.2 Astra with an expanded Legal Search Index (over 310 million URLs, 34% larger than the September index, covering more than 99.9% of published U.S. precedential case law and adding jurisdictions such as the UK, Australia, and Canada) and instructions for researching a question, weighing authorities, and writing the answer. OpenAI describes it as a model configuration rather than a new base model. Access is through the Trusted Access Program: every ChatGPT Enterprise customer can request it, and API access is available by request; the model id is gpt-6.2-astra-law. It accepts text and image input with text output. Standard per-million-token pricing is $8 input, $0.40 cached input, $10 30-minute cache writes, $20 12-hour cache writes, and $40 output (promotional pricing available at least through December 31, 2026). OpenAI reports (self-reported) a 16.2% all-pass rate on Harvey's Legal Agent Benchmark versus 14.6% for GPT-6.2 Astra. Artificial Analysis independently reports a 20.8% hallucination-gated all-pass rate on Harvey LAB-AA v1.1 for Astra for Law 6.2 (Max). On Vals AI's Legal Research Bench (November 16 evaluation) it earned full credit on 112 of 208 questions (53.8%) and 90.9% of available points including partial credit, and LAB: USCL brief-writing ratings of 1,844 (research and draft) and 1,883 (given precedents).",
+  "release_date": "2026-11-17",
+  "announcement_date": "2026-11-17",
+  "multimodal": true,
+  "knowledge_cutoff": null,
+  "param_count": null,
+  "training_tokens": null,
+  "available_in_zeroeval": false,
+  "zeroeval_pricing_tier": null,
+  "reviews_count": 0,
+  "reviews_avg_rating": 0,
+  "license": {
+    "id": "proprietary",
+    "name": "Proprietary",
+    "allow_commercial": false,
+    "description": "Proprietary license - usage restrictions apply"
+  },
+  "model_family": null,
+  "fine_tuned_from": {
+    "id": "gpt-6.2-astra",
+    "name": "GPT-6.2 Astra"
+  },
+  "tags": {
+    "domain": "legal",
+    "thinking": "true",
+    "trusted_access": "true",
+    "always_on_thinking": "true"
+  },
+  "sources": {
+    "api_ref": "https://developers.openai.com/api/docs/pricing",
+    "playground": null,
+    "paper": null,
+    "scorecard_blog": "https://openai.com/index/astra-law-6-2/",
+    "repo": null,
+    "weights": null
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": "harvey-lab-aa",
+      "name": "Harvey LAB-AA",
+      "description": "Harvey LAB-AA evaluates model performance on complex legal workflows.",
+      "categories": [
+        "knowledge",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.208,
+      "normalized_score": 0.208,
+      "verified": false,
+      "self_reported": false,
+      "self_reported_source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "evaluated_by": "Artificial Analysis",
+      "index_scope": "all",
+      "analysis_method": "Harvey LAB-AA v1.1 hallucination-gated all-pass rate, independently run by Artificial Analysis with the Stirrup agent harness on Harvey's dataset of 120 private tasks across 24 practice areas. A task is credited only when every rubric criterion passes and the deliverable contains no material hallucination, averaged across a three-judge panel. Artificial Analysis lists Astra for Law 6.2 (Max) at 20.8% (criterion pass rate 94.4%, 0.03 material hallucinations per task). Corroborated by https://openai.com/index/astra-law-6-2/.",
+      "verification_date": null,
+      "verification_notes": "Third-party evaluation by Artificial Analysis; not reproduced by LLM Stats."
+    },
+    {
+      "benchmark_id": "legal-agent-benchmark",
+      "name": "Legal Agent Benchmark",
+      "description": "The Legal Agent Benchmark (LAB) is Harvey's open-source benchmark for evaluating AI agents on complex, long-horizon legal work. Tasks are scored under an all-pass standard against expert-curated rubrics, where a task passes only if every required rubric criterion (facts, conclusions, citations, structure, and analytical moves) passes.",
+      "categories": [
+        "legal",
+        "reasoning",
+        "agents"
+      ],
+      "modality": "text",
+      "max_score": 1,
+      "score": 0.162,
+      "normalized_score": 0.162,
+      "verified": false,
+      "self_reported": true,
+      "self_reported_source": "https://openai.com/index/astra-law-6-2/",
+      "evaluated_by": null,
+      "index_scope": "all",
+      "analysis_method": "All-pass rate on Harvey's own Legal Agent Benchmark (LAB), separate from the Artificial Analysis LAB-AA variant. OpenAI Astra for Law (GPT-6.2) launch post chart: 16.2% vs 14.6% for GPT-6.2 Astra and 4.6% for GPT-6 Astra under the same conditions.",
+      "verification_date": null,
+      "verification_notes": null
+    }
+  ],
+  "providers": [
+    {
+      "provider_id": "openai",
+      "name": "OpenAI",
+      "website": "https://openai.com",
+      "deprecated": false,
+      "deprecated_at": null,
+      "pricing": {
+        "input_per_million": 8,
+        "cached_input_per_million": 0.4,
+        "cache_write_per_million": 10,
+        "output_per_million": 40,
+        "per_image": null,
+        "per_second_video_720p": null,
+        "per_second_video_1080p": null,
+        "per_second_video_high": null,
+        "per_minute_audio": null,
+        "per_million_chars": null
+      },
+      "pricing_options": [],
+      "quantization": null,
+      "limits": {
+        "max_input_tokens": null,
+        "max_output_tokens": null
+      },
+      "performance": {
+        "throughput": null,
+        "latency": null
+      },
+      "features": {
+        "web_search": null,
+        "function_calling": null,
+        "structured_output": null,
+        "code_execution": null,
+        "batch_inference": null,
+        "finetuning": null
+      },
+      "modalities": {
+        "input": {
+          "text": true,
+          "image": true,
+          "audio": false,
+          "video": false
+        },
+        "output": {
+          "text": true,
+          "image": false,
+          "audio": false,
+          "video": false
+        }
+      }
+    }
+  ],
+  "benchmark_rankings": [
+    {
+      "benchmark_id": "legal-agent-benchmark",
+      "benchmark_name": "Legal Agent Benchmark",
+      "models": [
+        {
+          "model_id": "glm-5.3-flashx-legal",
+          "model_name": "GLM-5.3-FlashX-Legal",
+          "score": 0.192,
+          "rank": 1,
+          "is_current_model": false
+        },
+        {
+          "model_id": "gpt-6.2-astra-law",
+          "model_name": "GPT-6.2 Astra Law",
+          "score": 0.162,
+          "rank": 2,
+          "is_current_model": true
+        },
+        {
+          "model_id": "claude-fable-5",
+          "model_name": "Claude Fable 5",
+          "score": 0.133,
+          "rank": 3,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-5",
+          "model_name": "Claude Opus 5",
+          "score": 0.117,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-sonnet-5-5",
+          "model_name": "Claude Sonnet 5.5",
+          "score": 0.117,
+          "rank": 4,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-5-5",
+          "model_name": "Claude Opus 5.5",
+          "score": 0.083,
+          "rank": 6,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-4-7",
+          "model_name": "Claude Opus 4.7",
+          "score": 0.071,
+          "rank": 7,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-sonnet-5",
+          "model_name": "Claude Sonnet 5",
+          "score": 0.058,
+          "rank": 8,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-sonnet-4-6",
+          "model_name": "Claude Sonnet 4.6",
+          "score": 0.054,
+          "rank": 9,
+          "is_current_model": false
+        },
+        {
+          "model_id": "claude-opus-4-6",
+          "model_name": "Claude Opus 4.6",
+          "score": 0.042,
+          "rank": 10,
+          "is_current_model": false
+        }
+      ]
+    }
+  ],
+  "comparison_model": null
+}
